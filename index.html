@@ -1,0 +1,500 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ff4d7d" />
+  <title>I'm Sorry ❤️</title>
+
+  <style>
+    /* ---------------------------
+       Mobile-first, iPhone safe-area friendly
+       --------------------------- */
+    :root{
+      --bg1:#fff0f5;
+      --bg2:#ffe6ee;
+      --card: rgba(255,255,255,.78);
+      --text:#1b1220;
+      --muted: rgba(27,18,32,.66);
+      --accent:#ff3b7a;
+      --accent2:#ff7aa8;
+      --ring: rgba(255,59,122,.18);
+      --shadow: 0 16px 48px rgba(27,18,32,.16);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color: var(--text);
+      background:
+        radial-gradient(900px 600px at 10% -10%, rgba(255,59,122,.18), transparent 60%),
+        radial-gradient(900px 600px at 100% 0%, rgba(255,122,168,.20), transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      /* Allow vertical scroll on smaller iPhones */
+      overflow-x: hidden;
+      overflow-y: auto;
+
+      /* Safe-area padding for iPhone notch + comfy spacing */
+      padding:
+        calc(18px + env(safe-area-inset-top))
+        calc(16px + env(safe-area-inset-right))
+        calc(24px + env(safe-area-inset-bottom))
+        calc(16px + env(safe-area-inset-left));
+    }
+
+    .wrap{
+      min-height: calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      display: grid;
+      place-items: center;
+    }
+
+    /* subtle floating hearts background */
+    .hearts{
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+      opacity: .55;
+    }
+    .heart{
+      position: absolute;
+      width: 14px; height: 14px;
+      transform: rotate(45deg);
+      background: rgba(255,59,122,.18);
+      border-radius: 4px;
+      animation: floatUp linear infinite;
+      filter: blur(.1px);
+    }
+    .heart::before, .heart::after{
+      content:"";
+      position:absolute;
+      width: 14px; height: 14px;
+      background: inherit;
+      border-radius: 999px;
+    }
+    .heart::before{ left:-7px; top:0; }
+    .heart::after{ left:0; top:-7px; }
+
+    @keyframes floatUp{
+      from { transform: translateY(20vh) rotate(45deg); opacity:0; }
+      15% { opacity: .9; }
+      to { transform: translateY(-110vh) rotate(45deg); opacity:0; }
+    }
+
+    main.card{
+      width: min(560px, 100%);
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.55);
+      padding: 18px 16px;
+      z-index: 1;
+
+      /* mobile-first spacing */
+      display: grid;
+      gap: 12px;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,59,122,.10);
+      border: 1px solid rgba(255,59,122,.16);
+      color: rgba(27,18,32,.78);
+      font-weight: 750;
+      font-size: 12px;
+    }
+
+    .chip{
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .hero{
+      text-align: center;
+      padding: 8px 4px 0;
+    }
+
+    h1{
+      margin: 6px 0 6px;
+      font-size: clamp(22px, 6vw, 36px);
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+    }
+
+    .subtitle{
+      margin: 0 auto;
+      max-width: 38ch;
+      font-size: clamp(14px, 4.2vw, 16px);
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .divider{
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,59,122,.30), transparent);
+      margin: 6px 0;
+    }
+
+    .letter{
+      padding: 14px 12px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.60);
+      border: 1px solid rgba(255,255,255,.65);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .letter p{
+      margin: 0;
+      font-size: clamp(15px, 4.2vw, 17px);
+      line-height: 1.65;
+      color: rgba(27,18,32,.92);
+    }
+
+    .sign{
+      margin-top: 12px;
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-weight: 650;
+      font-size: 13px;
+    }
+
+    .actions{
+      display:grid;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btnRow{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    button, a.btn{
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      border-radius: 16px;
+      padding: 14px 14px;
+      font-weight: 850;
+      font-size: 15px;
+      letter-spacing: .01em;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      box-shadow: 0 10px 24px rgba(27,18,32,.12);
+      transition: transform .12s ease, filter .12s ease;
+    }
+    button:active, a.btn:active{ transform: scale(.98); }
+
+    .primary{
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      color: #ffffff;
+    }
+    .ghost{
+      background: rgba(255,255,255,.65);
+      border: 1px solid rgba(27,18,32,.10);
+      color: var(--text);
+      box-shadow: none;
+    }
+
+    .smallRow{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .mini{
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(255,59,122,.08);
+      border: 1px solid rgba(255,59,122,.14);
+      color: rgba(27,18,32,.82);
+      box-shadow: none;
+    }
+
+    /* Promise checklist */
+    .promises{
+      display:none;
+      margin-top: 4px;
+      padding: 12px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.58);
+      border: 1px solid rgba(255,255,255,.65);
+      animation: pop .28s ease;
+    }
+    .promises h2{
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: rgba(27,18,32,.74);
+      letter-spacing: .02em;
+      text-transform: uppercase;
+    }
+    .promise{
+      display:flex;
+      gap: 10px;
+      align-items:flex-start;
+      padding: 10px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(27,18,32,.08);
+      background: rgba(255,255,255,.60);
+      margin-top: 8px;
+    }
+    .dot{
+      width: 10px; height: 10px;
+      border-radius: 99px;
+      background: rgba(255,59,122,.35);
+      margin-top: 6px;
+      flex: 0 0 auto;
+    }
+    .promise b{ display:block; margin-bottom: 2px; }
+    .promise span{ color: var(--muted); font-size: 13px; line-height: 1.45; }
+
+    /* Hidden reveal */
+    .reveal{
+      display:none;
+      text-align:center;
+      padding: 12px 10px;
+      border-radius: 18px;
+      background: rgba(255,59,122,.10);
+      border: 1px solid rgba(255,59,122,.18);
+      animation: pop .28s ease;
+    }
+    .reveal h2{
+      margin: 0 0 6px;
+      font-size: clamp(18px, 5vw, 22px);
+    }
+    .reveal p{
+      margin: 0;
+      color: rgba(27,18,32,.85);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    @keyframes pop{
+      from{ transform: scale(.98); opacity: 0; }
+      to{ transform: scale(1); opacity: 1; }
+    }
+
+    /* Slightly bigger padding on larger screens (still mobile-first) */
+    @media (min-width: 420px){
+      main.card{ padding: 22px 20px; }
+      .letter{ padding: 16px 16px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="wrap">
+    <main class="card" aria-label="Apology message">
+      <header>
+        <div class="badge">💗 For <span id="herName">Garima</span></div>
+        <div class="chip" id="dateChip"></div>
+      </header>
+
+      <section class="hero">
+        <h1 id="title">I’m really sorry, baby.</h1>
+        <p class="subtitle" id="subtitle">
+          I know I hurt you, and I want to make it right — with honesty, effort, and respect.
+        </p>
+      </section>
+
+      <div class="divider"></div>
+
+      <section class="letter" aria-label="Letter">
+        <p id="letterText">
+          Hey baby,<br><br>
+          I have been thinking about what happened and I understand why you felt hurt.
+          I am sorry for my mistake and for the way it made you feel. You deserve patience,
+          kindness, and clarity — not confusion or pain.<br><br>
+
+          I am not asking you to forget it instantly. I’m asking for a chance to prove I can do better:
+          I will listen without defending myself, I’ll communicate properly, and I’ll respect your feelings.
+          You matter to me a lot, and I never want to be the reason you feel upset again.<br><br>
+
+          If you’re okay with it, can we talk when you feel ready?
+        </p>
+
+        <div class="sign">
+          <span id="fromLine">— Yours, Prateek</span>
+          <span id="timeChip"></span>
+        </div>
+      </section>
+
+      <section class="actions">
+        <div class="btnRow">
+          <button class="primary" id="revealBtn">Open my promise 💌</button>
+          <button class="ghost" id="copyBtn">Copy message 📋</button>
+        </div>
+
+        <div class="smallRow">
+          <a class="btn mini" id="whatsBtn" href="#" role="button">Send on WhatsApp 💬</a>
+          <button class="mini" id="toggleHeartsBtn">Toggle hearts ✨</button>
+        </div>
+
+        <div class="reveal" id="revealBox">
+          <!-- <h2>Thank you for reading ❤️</h2> -->
+          <p>
+            I mean this. I’m here, I’m listening, and I’ll show you through actions — not just words.
+          </p>
+        </div>
+
+        <div class="promises" id="promises">
+          <h2>My promises</h2>
+          <div class="promise">
+            <div class="dot"></div>
+            <div>
+              <b>I will listen first</b>
+              <span>No interruptions, no defensiveness — just understanding.</span>
+            </div>
+          </div>
+          <div class="promise">
+            <div class="dot"></div>
+            <div>
+              <b>I will communicate clearly</b>
+              <span>I’ll say what I feel and ask what you need — calmly.</span>
+            </div>
+          </div>
+          <div class="promise">
+            <div class="dot"></div>
+            <div>
+              <b>I will rebuild trust</b>
+              <span>With consistent effort, respect, and honesty.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // ------- Set date / time chips -------
+    const now = new Date();
+    const dateChip = document.getElementById("dateChip");
+    const timeChip = document.getElementById("timeChip");
+
+    dateChip.textContent = now.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+    timeChip.textContent = now.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+
+    // ------- Hearts background (lightweight) -------
+    const heartsWrap = document.getElementById("hearts");
+    let heartsOn = true;
+
+    function spawnHearts(count = 10){
+      heartsWrap.innerHTML = "";
+      for(let i=0; i<count; i++){
+        const h = document.createElement("div");
+        h.className = "heart";
+        const left = Math.random() * 100;
+        const size = 10 + Math.random() * 14;
+        const dur = 6 + Math.random() * 8;
+        const delay = Math.random() * 3;
+
+        h.style.left = left + "vw";
+        h.style.bottom = (-10 - Math.random() * 30) + "vh";
+        h.style.width = size + "px";
+        h.style.height = size + "px";
+        h.style.animationDuration = dur + "s";
+        h.style.animationDelay = delay + "s";
+        h.style.background = `rgba(255, 59, 122, ${0.10 + Math.random() * 0.20})`;
+        heartsWrap.appendChild(h);
+      }
+    }
+    spawnHearts(12);
+
+    document.getElementById("toggleHeartsBtn").addEventListener("click", () => {
+      heartsOn = !heartsOn;
+      heartsWrap.style.display = heartsOn ? "block" : "none";
+      if(heartsOn) spawnHearts(12);
+    });
+
+    // ------- Reveal promise section -------
+    const revealBtn = document.getElementById("revealBtn");
+    const revealBox = document.getElementById("revealBox");
+    const promises = document.getElementById("promises");
+
+    revealBtn.addEventListener("click", () => {
+      const showing = promises.style.display === "block";
+      promises.style.display = showing ? "none" : "block";
+      revealBox.style.display = showing ? "none" : "block";
+      revealBtn.textContent = showing ? "Open my promise 💌" : "Hide promise";
+    });
+
+    // ------- Copy message -------
+    const copyBtn = document.getElementById("copyBtn");
+    const letterText = document.getElementById("letterText");
+
+    function getPlainTextFromHtml(html){
+      // Convert <br> into newlines for clipboard
+      return html.replace(/<br\s*\/?>/gi, "\n").replace(/<\/?[^>]+>/g, "");
+    }
+
+    copyBtn.addEventListener("click", async () => {
+      const msg = getPlainTextFromHtml(letterText.innerHTML).trim();
+      try{
+        await navigator.clipboard.writeText(msg);
+        copyBtn.textContent = "Copied ✅";
+        setTimeout(() => (copyBtn.textContent = "Copy message 📋"), 1200);
+      }catch(e){
+        // Fallback
+        const ta = document.createElement("textarea");
+        ta.value = msg;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        copyBtn.textContent = "Copied ✅";
+        setTimeout(() => (copyBtn.textContent = "Copy message 📋"), 1200);
+      }
+    });
+
+    // ------- WhatsApp share -------
+    const whatsBtn = document.getElementById("whatsBtn");
+    whatsBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const msg = getPlainTextFromHtml(letterText.innerHTML).trim();
+      const url = "https://wa.me/?text=" + encodeURIComponent(msg);
+      window.open(url, "_blank");
+    });
+
+    // ------- Easy personalization (optional) -------
+    // Change these in one place:
+    const her = "Garima";
+    const from = "Prateek";
+
+    document.getElementById("herName").textContent = her;
+    document.getElementById("title").textContent = `I’m really sorry, ${her}.`;
+    document.getElementById("fromLine").textContent = `— Yours, ${from}`;
+  </script>
+</body>
+</html>
